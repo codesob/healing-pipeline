@@ -1,0 +1,25 @@
+# Copy to pipeline.toml. Relative paths are relative to this file.
+[source]
+path = "data/orders.csv"
+
+[target]
+db = "data/warehouse.db"
+
+[state]
+dir = "state"            # trace, audit log, manifests, metrics, memory, quarantine
+
+[guardrails]
+max_reject_ratio = 0.3   # more rejected rows than this -> escalate, load nothing
+max_steps = 12           # heals per run
+budget = 20              # cost units per run (see fixes.py)
+
+[breaker]
+threshold = 3            # consecutive failed runs before auto-healing stops
+
+[lock]
+ttl_seconds = 3600       # a lock older than this is treated as a crashed run
+
+[alerts]
+# https only (http allowed for localhost). Prefer the SELFHEAL_WEBHOOK_URL
+# environment variable so the URL, which often embeds a secret, stays out of git.
+# webhook_url = "https://hooks.example.com/..."

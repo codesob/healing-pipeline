@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .ops import atomic_write
+
 
 class Memory:
     def __init__(self, path: Path):
@@ -34,5 +36,4 @@ class Memory:
         self.data["configs"][source] = cfg
 
     def save(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.data, indent=1), encoding="utf-8")
+        atomic_write(self.path, json.dumps(self.data, indent=1))
